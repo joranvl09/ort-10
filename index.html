@@ -31,27 +31,29 @@
             background: #f1f5f9;
             color: var(--dark);
             line-height: 1.6;
-            min-height: 100vh;
-            padding: 20px;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            padding: 0;
         }
 
         .app-container {
-            max-width: 1400px;
-            margin: 0 auto;
+            height: 100vh;
+            width: 100vw;
             background: white;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
-            min-height: 90vh;
         }
 
         .app-header {
             background: white;
             border-bottom: 1px solid var(--border);
-            padding: 20px 30px;
+            padding: 15px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .app-title {
@@ -80,23 +82,28 @@
 
         .main-content {
             display: flex;
-            height: calc(90vh - 80px);
+            flex: 1;
+            overflow: hidden;
+            height: calc(100vh - 65px);
         }
 
         .template-section {
-            flex: 7;
-            padding: 25px;
+            flex: 1;
+            padding: 20px;
             background: var(--light);
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 15px;
+            min-width: 0;
+            overflow: hidden;
         }
 
         .template-controls {
             display: flex;
             gap: 15px;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .template-dropdown {
@@ -157,11 +164,14 @@
             display: flex;
             flex-direction: column;
             gap: 15px;
+            min-height: 0;
+            overflow: hidden;
         }
 
         .action-buttons {
             display: flex;
             gap: 12px;
+            flex-shrink: 0;
         }
 
         .btn {
@@ -215,23 +225,27 @@
         }
 
         .sentences-section {
-            flex: 3;
-            padding: 25px;
+            width: 350px;
+            padding: 20px;
             background: white;
             display: flex;
             flex-direction: column;
             gap: 15px;
+            flex-shrink: 0;
+            overflow: hidden;
         }
 
         .section-title {
             font-size: 1.1rem;
             font-weight: 600;
             color: var(--dark);
+            flex-shrink: 0;
         }
 
         .section-subtitle {
             color: var(--gray);
             font-size: 0.85rem;
+            flex-shrink: 0;
         }
 
         .sentences-container {
@@ -240,6 +254,7 @@
             gap: 8px;
             flex: 1;
             overflow-y: auto;
+            min-height: 0;
         }
 
         .sentence-item {
@@ -251,6 +266,7 @@
             transition: var(--transition);
             font-size: 0.9rem;
             user-select: none;
+            flex-shrink: 0;
         }
 
         .sentence-item:hover {
@@ -266,12 +282,12 @@
             opacity: 0.5;
         }
 
-        /* Opening keuze opties - COMPACT */
         .opening-choice-container {
             display: none;
             flex-direction: column;
             gap: 6px;
             margin-bottom: 10px;
+            flex-shrink: 0;
         }
 
         .opening-btn {
@@ -283,6 +299,7 @@
             transition: var(--transition);
             font-size: 0.9rem;
             text-align: left;
+            flex-shrink: 0;
         }
 
         .opening-btn:hover {
@@ -297,7 +314,6 @@
             font-weight: 500;
         }
 
-        /* TEKST CONTAINER MET PLAATSHOUDERS */
         .text-container {
             flex: 1;
             border: 2px solid var(--border);
@@ -310,9 +326,9 @@
             line-height: 1.6;
             white-space: pre-wrap;
             word-wrap: break-word;
-            min-height: 200px;
             outline: none;
             position: relative;
+            min-height: 0;
         }
 
         .text-container:empty:before {
@@ -328,7 +344,6 @@
             border-color: var(--primary);
         }
 
-        /* Drop zone indicator voor lege ruimte */
         .drop-zone-indicator {
             position: absolute;
             left: 20px;
@@ -349,7 +364,6 @@
             display: block;
         }
 
-        /* PLACEHOLDER STYLING - EXACT ZOALS IN VOORBEELD */
         .placeholder-box {
             border: 1px solid #e2e8f0;
             background: #f8fafc;
@@ -381,7 +395,6 @@
             cursor: text;
         }
 
-        /* Drop indicator tijdens drag */
         .drop-indicator {
             position: absolute;
             border-left: 2px solid var(--primary);
@@ -391,7 +404,6 @@
             z-index: 1000;
         }
 
-        /* Modal Overlay */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -600,15 +612,11 @@
         @media (max-width: 768px) {
             .main-content {
                 flex-direction: column;
-                height: auto;
             }
             
-            .template-section, .sentences-section {
-                flex: none;
-            }
-            
-            .sentences-container {
-                max-height: 200px;
+            .sentences-section {
+                width: 100%;
+                height: 300px;
             }
         }
     </style>
@@ -636,7 +644,6 @@
                 </div>
 
                 <div class="template-area">
-                    <!-- Opening keuze opties -->
                     <div class="opening-choice-container" id="openingChoiceContainer">
                         <button class="opening-btn" onclick="selectOpening('ouders')">
                             Geachte ouders van [……..],
@@ -646,7 +653,6 @@
                         </button>
                     </div>
                     
-                    <!-- Content editable container voor klikbare plaatshouders -->
                     <div class="text-container" id="textContainer" contenteditable="true" placeholder="Selecteer een template of sleep voorbeeldzinnen hierheen...">
                         <div class="drop-zone-indicator" id="dropZoneIndicator">
                             📥 Sleep hier om onderaan toe te voegen
@@ -674,7 +680,6 @@
         </main>
     </div>
 
-    <!-- Settings Modal -->
     <div class="modal-overlay" id="settingsModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -716,7 +721,6 @@
     </div>
 
     <script>
-        // Templates met specifieke voorbeeldzinnen per template
         const defaultTemplates = {
             1: { 
                 name: "Behandelplan ouders", 
@@ -774,7 +778,6 @@
         let currentTemplateId = null;
         let draggedSentence = null;
 
-        // LocalStorage functies
         function loadData() {
             try {
                 const savedTemplates = localStorage.getItem('emailTemplates');
@@ -804,7 +807,6 @@
             }
         }
 
-        // PLACEHOLDER FUNCTIES - EXACT ZOALS IN VOORBEELD
         function activatePlaceholder(element, autoSelect = false) {
             const input = document.createElement('input');
             input.type = 'text';
@@ -1122,11 +1124,9 @@
             }
         }
 
-        // ============ SIMPELE EN WERKENDE DRAG & DROP ============
         function setupDragAndDrop() {
             const textContainer = document.getElementById('textContainer');
             
-            // Drag start
             document.addEventListener('dragstart', function(e) {
                 if (e.target.classList.contains('sentence-item')) {
                     draggedSentence = e.target.textContent;
@@ -1136,7 +1136,6 @@
                 }
             });
 
-            // Drag end
             document.addEventListener('dragend', function(e) {
                 if (e.target.classList.contains('sentence-item')) {
                     e.target.classList.remove('dragging');
@@ -1145,35 +1144,29 @@
                 }
             });
 
-            // Drag over text container
             textContainer.addEventListener('dragover', function(e) {
                 e.preventDefault();
                 e.dataTransfer.dropEffect = 'copy';
                 textContainer.classList.add('dragover');
             });
 
-            // Drag leave
             textContainer.addEventListener('dragleave', function(e) {
                 if (!textContainer.contains(e.relatedTarget)) {
                     textContainer.classList.remove('dragover');
                 }
             });
 
-            // Drop
             textContainer.addEventListener('drop', function(e) {
                 e.preventDefault();
                 textContainer.classList.remove('dragover');
                 
                 if (!draggedSentence) return;
                 
-                // Haal de positie op van de muis
                 const rect = textContainer.getBoundingClientRect();
                 const y = e.clientY - rect.top;
                 
-                // Bepaal op welke regel we moeten invoegen
                 const linePosition = getLinePositionFromMouse(y, rect.height, textContainer);
                 
-                // Voeg de zin toe op de juiste positie
                 insertSentenceAtLinePosition(textContainer, draggedSentence, linePosition);
                 
                 draggedSentence = null;
@@ -1181,20 +1174,16 @@
         }
 
         function getLinePositionFromMouse(mouseY, containerHeight, container) {
-            // Bepaal of we onderaan moeten toevoegen
             if (mouseY > containerHeight - 50) {
-                return 'append'; // Onder aan toevoegen
+                return 'append';
             }
             
-            // Bepaal op welke regel we zitten
             const text = container.textContent || container.innerText;
             const lines = text.split('\n');
-            const lineHeight = 24; // Geschatte lijnhoogte
+            const lineHeight = 24;
             
-            // Bereken op welke regel de muis is
             const lineIndex = Math.floor(mouseY / lineHeight);
             
-            // Limiteer tot aantal beschikbare regels
             return Math.min(lineIndex, lines.length - 1);
         }
 
@@ -1204,7 +1193,6 @@
             tempDiv.innerHTML = clickableHTML;
             
             if (linePosition === 'append') {
-                // Voeg toe aan het einde
                 if (container.innerHTML && container.innerHTML.trim() !== '') {
                     const br = document.createElement('br');
                     container.appendChild(br);
@@ -1217,48 +1205,31 @@
                 const br = document.createElement('br');
                 container.appendChild(br);
             } else {
-                // Voeg toe op specifieke regel
-                const text = container.textContent || container.innerText;
-                const lines = text.split('\n');
-                
-                if (lines.length === 0 || linePosition >= lines.length) {
-                    // Voeg toe aan het einde als er geen regels zijn of positie te hoog is
-                    container.appendChild(tempDiv);
-                } else {
-                    // Voor contenteditable div: voeg simpel toe aan het einde
-                    // (Complexere line insert werkt niet goed met HTML)
-                    if (container.innerHTML && container.innerHTML.trim() !== '') {
-                        const br = document.createElement('br');
-                        container.appendChild(br);
-                    }
-                    
-                    while (tempDiv.firstChild) {
-                        container.appendChild(tempDiv.firstChild);
-                    }
-                    
+                if (container.innerHTML && container.innerHTML.trim() !== '') {
                     const br = document.createElement('br');
                     container.appendChild(br);
                 }
+                
+                while (tempDiv.firstChild) {
+                    container.appendChild(tempDiv.firstChild);
+                }
+                
+                const br = document.createElement('br');
+                container.appendChild(br);
             }
             
-            // Scroll naar beneden en focus
             container.scrollTop = container.scrollHeight;
             container.focus();
         }
 
-        // ============ EINDE DRAG & DROP ============
-
-        // Initialisatie
         document.addEventListener('DOMContentLoaded', function() {
             loadData();
             loadDropdownTemplates();
             setupDragAndDrop();
             
-            // Start met template 1
             selectTemplate(1);
         });
 
-        // Template management functies blijven hetzelfde
         function loadDropdownTemplates() {
             const dropdown = document.getElementById('dropdownMenu');
             dropdown.innerHTML = '';
@@ -1301,7 +1272,6 @@
                 loadSettingsData();
                 loadDropdownTemplates();
                 
-                // Als de huidige template werd verwijderd, laad eerste template
                 if (currentTemplateId == id) {
                     selectTemplate(Object.keys(templates)[0]);
                 }
